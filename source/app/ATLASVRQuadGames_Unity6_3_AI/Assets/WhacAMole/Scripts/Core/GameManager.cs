@@ -295,7 +295,13 @@ namespace Whacamole.Core
 #if UNITY_EDITOR
             pressed |= Input.GetKeyDown(KeyCode.Space);           // for testing without a headset
 #endif
-            if (pressed && IsPlayerInPlayArea()) StartGame();
+            if (pressed && IsPlayerInPlayArea())
+            {
+                // This Update runs before SmoothJump. Consume only the accepted start/restart
+                // press; A continues to jump during a run and everywhere outside the play area.
+                QuadGameplayInput.SuppressJumpForCurrentFrame();
+                StartGame();
+            }
         }
 
         private Transform playerHead;

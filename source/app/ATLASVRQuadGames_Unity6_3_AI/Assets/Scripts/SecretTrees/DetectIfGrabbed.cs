@@ -45,6 +45,8 @@ public class DetectIfGrabbed : MonoBehaviour
         switch (evt.Type)
         {
             case PointerEventType.Select:
+                if (!IsGrabbed && GetComponent<PageNo>() != null)
+                    global::QuadAudio.Play("paper", transform.position);
                 IsGrabbed = true;
                 if (evt.Identifier == leftId)
                     IsGrabbedLeft = true;

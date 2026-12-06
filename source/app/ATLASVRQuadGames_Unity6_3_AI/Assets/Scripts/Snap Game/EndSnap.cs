@@ -160,10 +160,13 @@ public class EndSnap : MonoBehaviour
 
         // 6. Update global snapped count & possibly trigger fireworks
         globalSnappedCount++;
+        global::QuadAudio.Play("block_snap", targetSnap.position);
         Debug.Log($"[EndSnap] Global snapped count = {globalSnappedCount}/{totalBlocksRequired}");
 
         if (globalSnappedCount >= totalBlocksRequired)
         {
+            if (globalSnappedCount == totalBlocksRequired)
+                global::QuadAudio.Play("celebration", targetSnap.position);
             Debug.Log("[EndSnap] All blocks snapped! Triggering final event.");
 
             // Use the direct reference instead of GameObject.Find()

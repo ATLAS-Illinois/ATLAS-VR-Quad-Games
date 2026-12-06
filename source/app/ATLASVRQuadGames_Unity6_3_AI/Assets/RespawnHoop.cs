@@ -7,7 +7,10 @@ public class RespawnHoop : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        // Spawned hoops inherit this script; leave their existing ring impact cue as the sole impact owner.
+        var audio = GetComponent<global::QuadPropAudio>();
+        if (audio == null) audio = gameObject.AddComponent<global::QuadPropAudio>();
+        audio.playImpact = false;
     }
 
     // Update is called once per frame
@@ -30,6 +33,7 @@ public class RespawnHoop : MonoBehaviour
             if (hasCollided == false) {
                 Debug.Log("Has not collided yet, respawning torus");
                 hasCollided = true;
+                global::QuadAudio.Play("ring_hit", collision.contactCount > 0 ? collision.GetContact(0).point : transform.position);
             }
 
             Instantiate (torus_prefab, new Vector3 (-33.79f,1.85f,-69.7f), transform.rotation);

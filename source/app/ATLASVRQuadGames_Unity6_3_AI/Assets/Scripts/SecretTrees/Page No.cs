@@ -41,6 +41,7 @@ public class PageNo : MonoBehaviour
                 CommonUsages.secondaryButton, out bool handSecondary) && handSecondary)
             {
                 pageNumber++;
+                global::QuadAudio.Play("paper", transform.position);
                 //Debug.Log("Page number is: " + pageNumber);
                 buttonCooldown = 0.5f;
             }
@@ -48,6 +49,7 @@ public class PageNo : MonoBehaviour
                     CommonUsages.primaryButton, out bool handPrimary) && handPrimary)
             {
                 pageNumber--;
+                global::QuadAudio.Play("paper", transform.position);
                 //Debug.Log("Page number is: " + pageNumber);
                 buttonCooldown = 0.5f;
             }

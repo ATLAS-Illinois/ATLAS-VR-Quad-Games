@@ -63,6 +63,7 @@ public class Arrow : MonoBehaviour
     {
         if (pointerEvent.Type == PointerEventType.Select)
         {
+            if (!IsHeldByHand) global::QuadAudio.Play("pickup", transform.position);
             IsHeldByHand = true;
             rb.isKinematic = false;
             rb.useGravity = true;
@@ -85,6 +86,7 @@ public class Arrow : MonoBehaviour
     // Called by BowController when arrow is nocked
     public void Nock(Transform nockPoint, Transform bowObject)
     {
+        bool newlyNocked = !IsNocked;
         IsHeldByHand = false;
         IsNocked = true;
 
@@ -96,6 +98,7 @@ public class Arrow : MonoBehaviour
 
         transform.SetParent(nockPoint);
         transform.localPosition = Vector3.zero;
+        if (newlyNocked) global::QuadAudio.Play("bow_nock", transform.position);
     }
 
     // New function to handle taking the arrow OFF the string
@@ -139,6 +142,7 @@ public class Arrow : MonoBehaviour
             return;
 
         ContactPoint contact = collision.GetContact(0);
+        global::QuadAudio.Play("arrow_hit", contact.point);
         float penetrationDepth = 0.6f;
 
         // Reset velocity and turn kinematic when colliding, also turn off arrow trail

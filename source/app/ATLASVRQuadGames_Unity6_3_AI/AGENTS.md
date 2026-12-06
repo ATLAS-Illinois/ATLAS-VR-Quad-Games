@@ -4,7 +4,7 @@ Verified against the working tree and Unity Editor on 2026-09-05. Package versio
 
 ## Scope and working approach
 
-- This directory is the Unity project root: `source/app/ATLASVRQuadGames_Unity6_3_AI` within the Git repository. Run Unity/project commands here. The Git root is three directories above it.
+- This directory is the Unity project root: `source/app/ATLASVRQuadGames` within the Git repository. Run Unity/project commands here. The Git root is three directories above it.
 - ATLAS is an existing campus VR experience with several mini-games, exploration, and an XR assistant. Extend the requested feature and its existing ownership; do not scaffold a fruit-slicing game, global game manager, or replacement input architecture from a tutorial unless requested.
 - The user designates **`Assets/Scenes/QuadProjectAlexanderLau.unity` as the main integrated scene** (2026-09-05). Use it for overall gameplay validation; use other scenes when a task explicitly concerns them. Verify feature coverage and wiring rather than assuming every other scene's behavior is integrated.
 - Start with `git status --short`. Preserve existing edits, untracked assets, and scene/prefab overrides. Do not reset, clean, reserialize, or apply unrelated fixes during a scoped task.

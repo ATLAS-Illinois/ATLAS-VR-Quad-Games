@@ -1,9 +1,9 @@
-# Ray-Ban-style display asset attribution
+# Ray-Ban-style visual prototype
 
 Layout measurements and visual behavior were studied from Meta's public UI Toolkit for Meta Ray-Ban Display, pinned to commit `4409b3d832c822c54f1f5d122b5b629b6e7dab99`:
 https://github.com/facebook/meta-ray-ban-display-ui-toolkit-web
 
-The Unity components and geometric glyphs are original implementations. The toolkit's separately licensed SVG catalog is not included. App names and styling follow the original visual reference.
+The Unity components and geometric glyphs are original implementations. The toolkit's separately licensed SVG catalog is not included. App names identify visual placeholders; no messaging, social-network, music or calling integration is provided by this prototype.
 
 Typography uses Noto Sans, Copyright 2022 The Noto Project Authors, under the SIL Open Font License 1.1. See `Fonts/OFL.txt`. The Regular and Bold TTFs are static instances of Google's Noto Sans variable font at width 100 and weights 400/700, generated with fontTools. Source:
 https://github.com/google/fonts/tree/main/ofl/notosans
@@ -16,4 +16,4 @@ Sample notification names/messages and 90%/82% battery values reproduce the supp
 
 Native Unity feature compositions draw on the toolkit's Carousel, MediaWrapper, ButtonRail, ZoomIndicator, Scrubber, TextView, and mock messaging examples. MediaWrapper supplies a scrim/overlay pattern in the web toolkit; it is not a complete camera implementation. These Unity screens are original adaptations, not exported first-party application screens.
 
-The visual prototype used sample contacts, routes and media controls. The integrated Quad Games rig also supports campus camera capture, music playback and waypoint navigation. See the [display integration record](../../../.agent-docs/xr-assistant-display.md) for current behavior.
+All contacts, messages, captions, Assistant answers, music tracks, call records, capture counts, and navigation distances are sample content. The campus map is an illustrative diagram, not georeferenced map data. Controls update local UI state only. Sample shutter actions do not save images; replies and calls are not sent; playback has no audio.

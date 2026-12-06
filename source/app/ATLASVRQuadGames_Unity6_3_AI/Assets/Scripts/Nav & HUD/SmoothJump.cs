@@ -61,8 +61,8 @@ public class SmoothJump : MonoBehaviour
 
 			if (verticalVelocity < 0) verticalVelocity = -1f;
 
-			// Only jump if we are NOT at the waystone
-			if (!isAtWaystone && OVRInput.GetDown(OVRInput.Button.One))
+			// A game may consume this frame's A press to start/restart without also jumping.
+			if (!isAtWaystone && !QuadGameplayInput.JumpSuppressedThisFrame && OVRInput.GetDown(OVRInput.Button.One))
 			{
 				verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 			}

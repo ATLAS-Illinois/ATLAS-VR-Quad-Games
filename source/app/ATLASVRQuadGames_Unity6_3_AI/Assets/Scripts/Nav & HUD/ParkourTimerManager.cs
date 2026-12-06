@@ -45,6 +45,7 @@ public class ParkourTimerManager : MonoBehaviour
 
 	public void StartChallenge(float seconds, Transform startPoint)
 	{
+		if (!isStarted) global::QuadAudio.Play("timer_start", transform.position);
 		CancelInvoke("HideHUD");
 
 		timeRemaining = seconds;
@@ -64,6 +65,7 @@ public class ParkourTimerManager : MonoBehaviour
 	{
 		if (!isStarted) return;
 		isStarted = false;
+		global::QuadAudio.Play("celebration", transform.position);
 
 		if (countdownText != null)
 		{
@@ -87,6 +89,7 @@ public class ParkourTimerManager : MonoBehaviour
 
 		PlatformTranslate.ClearAllPassengers();
 		TeleportBack();
+		global::QuadAudio.Play("timer_fail", transform.position);
 		Invoke("HideHUD", 2f);
 	}
 

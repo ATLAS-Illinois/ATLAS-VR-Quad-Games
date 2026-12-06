@@ -270,6 +270,7 @@ public partial class RayBanDisplayShell : MonoBehaviour
     public void ReturnToLauncher() => ShowLauncher();
     public void Back()
     {
+        if (Application.isPlaying && IsVisible) QuadAudio.Play("ui_back", transform.position);
         if (!string.IsNullOrEmpty(currentDetail) && featureScreens != null) featureScreens.Back();
         else ReturnToLauncher();
     }
@@ -332,6 +333,7 @@ public partial class RayBanDisplayShell : MonoBehaviour
         if (!OwnsPreview || !IsVisible || tile == null) return;
         // Reveal and submit share the same optical thumb-tap event source.
         if (Application.isPlaying && revealedFrame == Time.frameCount) return;
+        if (Application.isPlaying && tile.IsInteractable()) QuadAudio.Play("ui_select", transform.position);
         if (tile.PageId == -2) { featureScreens.Activate(tile); return; }
         if (tile.PageId == 1)
         {

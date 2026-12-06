@@ -29,11 +29,31 @@ The map, routing and location tracking are entirely local to the Unity scene. Th
 
 ## Validation and limits
 
-October 25 Editor tests passed 19 route progression and lifecycle checks, 25 asset and graph checks, and 12 map display geometry checks. The display started routes to all 19 destinations from the tested player position. The initial spatial test used simulated positions to exercise arrival and End cleanup. Walking every route with a physical headset and testing against moving obstructions are separate checks.
+The initial implementation checks on 2026-10-25, before the Alma Mater correction below, are recorded under `Diagnostics/2026-10-25-RayBanUI/`:
 
-Alma Mater's registry entry and waypoint node 233 were subsequently aligned to the visible statue's ground approach. All 25 graph checks passed after the update. All 18 other routes retained their paths. One Mammoth Tag simulation reached arrival but showed an increase in remaining distance on approach. It behaved the same when the old Alma branch was restored. See the [landmark registry](landmark-registry.md) for coordinates.
+- `waypoint-synthetic-checks.txt`: 19 passing checks for route progression and lifecycle behavior using injected route geometry.
+- `waypoint-asset-checks.txt`: 25 passing checks for asset integrity and graph connectivity to all 19 destinations from the common respawn point.
+- The initial spatial run had 57 passing checks covering live-scene player connectors, simulated walking to arrival and End cleanup for all 19 destinations, as recorded in the initial verification summary. `waypoint-spatial-checks.txt` now contains the later live-session retest described below.
+- `waypoint-ui-geometry-checks.txt`: 12 passing checks for projection, texture registration, viewport stability, clipping, preview cloning and the uGUI mesh limit.
+- `waypoint-play-checks.txt`: all 19 routes started from the live Editor player position; map and text populated without overflow. Existing directional navigation/activation handlers, selection wrap, End and close cleanup passed. This invokes the same handlers as gestures, without claiming a physical hand test.
+- `android-script-check.txt`: 47 Android player script assemblies compiled successfully. Existing obsolete-API and empty-test-assembly warnings remain; no new map compilation errors. This is script compilation, not an APK build or installation.
+- `quad-map-route-preview.png`: isolated rendering of the actual Maps Canvas during Play Mode, visually inspected for route/marker alignment and legible controls. Play Mode was stopped afterward.
 
-The graph assumes the checked static scene geometry. Buildings have exterior approaches, and Parkour ends at its ground-level entrance. Dynamic obstacles and changes to saved edges require separate handling.
+At the end of that initial implementation, Editor state was idle, out of Play Mode, with a clean scene and zero Console errors. Existing telemetry-consent, duplicate-EventSystem, unsupported local-dimming and Unity-account warnings remained outside that change. `waypoint-verification-summary.json` records those checks and preservation hashes.
+
+These checks do not establish physical Quest walking, optical gesture operation, standalone performance, or every possible starting position. The spatial check simulates positions without moving the actual player. The user subsequently reported that Maps worked, but identified Alma Mater's incorrect destination. During the initial implementation, scene, existing landmark registry and Mammoth NavMesh files were hash-checked unchanged; prefab differences were confined to the Maps branch and its feature-screen references. The subsequent coordinate correction intentionally changes the registry and waypoint assets.
+
+## Alma Mater correction, 2026-10-25
+
+Alma Mater's original parent pivot was displaced from the rendered statue. Both its registry entry and waypoint node 233 now use (-19.391598, 0.05, -68.97718), 1.5 meters south of the visible `polySurface17` base bounds. Its sole edge, index 237, was replaced with an approximately 8.05-meter connection to existing node 241, rather than retaining the old branch to node 148. Node/edge counts, the other destination bindings, scene geometry and gameplay interactions are preserved.
+
+`Diagnostics/2026-10-25-RayBanUI/alma-correction-plan.json` records the measured base bounds, corrected endpoint and connector target. The new connector passed ground sampling at 0.4-meter intervals and body-clearance checks using a 0.3-meter capsule radius and sweeps. The diagnostic authoring generator no longer adds the old 3.5-meter X offset to Alma Mater's registry position.
+
+Post-correction validation passed all 25 asset/graph checks and Alma's supported connector, monotonic simulated walking/arrival (65 samples), and route cleanup. The current navigator read the corrected registry and the active Alma route was recalculated and verified to terminate at that same point. `quad-map-alma-corrected.png` shows the actual updated Maps UI. All 18 other graph routes matched the original Alma-branch baseline. Saved scene, rig prefab, NavMesh, overhead image and both asset GUID files were unchanged; only Alma's registry position, node 233 and edge 237 changed in the two data assets.
+
+The broad live spatial retest returned 56 passes and one Mammoth Tag distance-monotonicity failure, although arrival succeeded. An in-memory clone restoring the original Alma branch produced the identical full Mammoth simulation trace in the same physics frame. This separate existing behavior was not changed by the Alma correction. Evidence: `alma-correction-validation.txt`, `alma-correction-spatial-live-checks.txt` and `alma-baseline-comparison.txt`. The Console contained zero errors and the five existing warnings. The user's Play session remained running and the scene stayed clean. Physical headset arrival and a rebuilt standalone APK remain unverified for this correction.
+
+The network assumes the checked static environment. Runtime connector checks do not provide continuous obstacle avoidance along every saved edge, and moving obstacles do not cause automatic route repair. There is no shortest-path guarantee beyond the authored graph. Routes are ground-level approaches; elevated gameplay courses and indoor room navigation are outside the map's scope.
 
 ## Maintenance
 

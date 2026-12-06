@@ -1,0 +1,549 @@
+{
+    "startedUtc": "2026-12-06T16:20:17.4814409Z",
+    "finishedUtc": "2026-12-06T16:20:20.0540076Z",
+    "completed": true,
+    "passed": true,
+    "scope": "Editor Play Mode: live scene configuration, isolated muted effect playback, pool bounds, simulated Assistant ducking, and simulated prop pickup transitions. No physical hand/controller, headset audibility, gameplay movement, microphone, or cloud testing.",
+    "assertions": [
+        {
+            "name": "Main soundscape is active",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Exactly one active audio listener",
+            "passed": true,
+            "detail": "count=1"
+        },
+        {
+            "name": "Bank has 30 cue definitions",
+            "passed": true,
+            "detail": "count=30"
+        },
+        {
+            "name": "Cue and playable clips: step_soft",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: step_hard",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: jump",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: land_soft",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: land_hard",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: bow_draw",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: bow_nock",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: bow_release",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: arrow_hit",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: block_snap",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: ring_hit",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: paper",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: mammoth_step",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: mammoth_call",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: mammoth_capture",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: portal",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: respawn",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: score",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: celebration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: checkpoint",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: discovery",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: timer_start",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: timer_fail",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: ui_select",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: ui_back",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: navigation_start",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: arrival",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: pickup",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: prop_impact",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue and playable clips: climb",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue gains are positive and bounded",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cue distance ranges are valid",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Pitch variation is bounded",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Scene effect and ambience gains are positive and bounded",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "One configured handling observer per Block Snap piece",
+            "passed": true,
+            "detail": "pieces=18, observers=18"
+        },
+        {
+            "name": "Block handling body and Grabbable references are connected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Block pickup and impact cues are enabled",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ten authored ambient loops",
+            "passed": true,
+            "detail": "count=10"
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Birds 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Birds 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Birds 1",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 2",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 2",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 2",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 3",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Birds 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Birds 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Birds 4",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 5",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 5",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 5",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Tree wind 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Tree wind 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Tree wind 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Birds 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Birds 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Birds 6",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient source assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient loop running: Mammoth Breathing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Ambient spatial gain: Mammoth Breathing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Smooth nonincreasing fade reaches zero: Mammoth Breathing",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Isolated service initialized 18 effect voices",
+            "passed": true,
+            "detail": "count=18"
+        },
+        {
+            "name": "Live audio ownership unchanged by fixture",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Unknown cue is safely rejected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Invalid strength is safely rejected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Actual muted source starts: bow_release",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Playback advances: bow_release",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Actual muted source starts: mammoth_call",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Playback advances: mammoth_call",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Actual muted source starts: paper",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Playback advances: paper",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Actual muted source starts: celebration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Playback advances: celebration",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Burst accepts all 30 distinct cue requests",
+            "passed": true,
+            "detail": "accepted=30"
+        },
+        {
+            "name": "Burst keeps the voice pool bounded at 18",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Test voices remain muted with bounded gains",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Isolated Assistant activity signal is accepted",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Assistant activity ducks the soundscape",
+            "passed": true,
+            "detail": "gain=0.18"
+        },
+        {
+            "name": "Ducking recovers after Assistant activity",
+            "passed": true,
+            "detail": "gain=1"
+        },
+        {
+            "name": "Ducking test never acquires or plays real music",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Simulated prop Select emits one pickup",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Duplicate Select stays silent beyond cooldown",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Second hand joining an existing hold stays silent",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Rejoining while another hand holds stays silent",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Fresh Select after complete release emits another pickup",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cancel releases simulated pickup state",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Live soundscape remains active and owned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Cleanup preserves the main audio service",
+            "passed": true,
+            "detail": ""
+        }
+    ]
+}

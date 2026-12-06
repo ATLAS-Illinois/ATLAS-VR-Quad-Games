@@ -25,6 +25,7 @@ public class MetaStringInteraction : MonoBehaviour
     private LineRenderer lineRenderer;
     private Grabbable grabbable;
     private float currentPullValue = 0f;
+    private bool playedDrawSound;
 
     private void Awake()
     {
@@ -43,12 +44,16 @@ public class MetaStringInteraction : MonoBehaviour
     private void OnDisable()
     {
         if (grabbable != null) grabbable.WhenPointerEventRaised -= HandlePointerEvent;
+        playedDrawSound = false;
     }
 
     private void HandlePointerEvent(PointerEvent evt)
     {
         if (evt.Type == PointerEventType.Unselect)
         {
+            if (playedDrawSound && currentPullValue > 0.05f)
+                global::QuadAudio.Play("bow_release", transform.position);
+            playedDrawSound = false;
             OnStringReleased?.Invoke(currentPullValue);
         }
     }
@@ -88,6 +93,11 @@ public class MetaStringInteraction : MonoBehaviour
             // Calculate Pull Amount 
             float distance = Vector3.Distance(worldRestPos, finalStringPos);
             currentPullValue = Mathf.Clamp01(distance / maxPullDistance);
+            if (!playedDrawSound && currentPullValue >= 0.12f)
+            {
+                playedDrawSound = true;
+                global::QuadAudio.Play("bow_draw", finalStringPos);
+            }
             PullAmountChanged?.Invoke(currentPullValue);
         }
         else
@@ -95,6 +105,7 @@ public class MetaStringInteraction : MonoBehaviour
             // --- B. String is released, set current position and pull amount to 0 ---
             // finalStringPos remains at worldRestPos (set above)
             currentPullValue = 0f;
+            playedDrawSound = false;
             PullAmountChanged?.Invoke(0f);
             transform.rotation = Quaternion.Euler(0, 270, 0);
 
