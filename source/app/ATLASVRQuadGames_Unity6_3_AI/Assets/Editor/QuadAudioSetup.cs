@@ -72,28 +72,16 @@ public static class QuadAudioSetup
         Cue("climb", .24f, 6f, false, "Hard Step 1", "Hard Step 2", "Hard Step 3");
         manager.cues = cues.ToArray();
 
-        var loops = new List<AudioSource>();
-        string[] treeNames = {"Tree Group 1", "Tree Group 2", "Tree Group 3", "PT_Fruit_Tree_01_green (1)", "PT_Fruit_Tree_01_green (9)", "Illini Union Tree"};
-        for (int i = 0; i < treeNames.Length; i++)
-        {
-            var tree = all.FirstOrDefault(t => t.name == treeNames[i]);
-            if (!tree) continue;
-            Vector3 at = VisibleCenter(tree.gameObject); at.y = 3.5f;
-            loops.Add(Loop(root.transform, "Tree wind " + (i+1), at, "Orchard Wind", .17f, 3f, 26f));
-            if (i == 0 || i == 3 || i == 5)
-            {
-                at.y = 4.5f;
-                loops.Add(Loop(root.transform, "Birds " + (i+1), at, "Orchard Birds", .14f, 3f, 25f));
-            }
-        }
+        var loops = ConfigureCampusAmbience(root.transform, manager.ambience);
         Vector3 mammothCenter = VisibleCenter(mammoth); mammothCenter.y = Mathf.Clamp(mammothCenter.y, 1.8f, 4f);
         var breathing = Loop(mammoth.transform, "Mammoth Breathing", mammothCenter, "Mammoth Breathing", .24f, 3f, 24f);
-        loops.Add(breathing);
+        if (!loops.Contains(breathing)) loops.Add(breathing);
         manager.ambience = loops.ToArray();
 
         var footsteps = GetOrAdd<QuadPlayerMovementAudio>(player);
         Undo.RecordObject(footsteps, "Connect Quad footsteps");
         footsteps.character = player.GetComponent<CharacterController>();
+        footsteps.secondsPerStep = .55f;
         footsteps.jump = player.GetComponent<SmoothJump>(); footsteps.climb = player.GetComponent<PlayerClimbController>();
         // Actual scene terrain collider is lawn; paved planes keep the hard default.
         footsteps.softSurfaces = all.Where(t => t.name == "Terrain Collider").Select(t => t.GetComponent<Collider>()).Where(c => c).ToArray();
@@ -120,16 +108,90 @@ public static class QuadAudioSetup
 
         void Cue(string id, float volume, float far, bool spatial, params string[] names)
         { cues.Add(new QuadSoundCue { id=id, volume=volume, near=1.5f, far=far, spatial=spatial, clips=names.Select(Clip).ToArray(), pitchVariation=spatial?.055f:.025f }); }
-        AudioSource Loop(Transform parent, string name, Vector3 world, string clip, float volume, float near, float far)
+    }
+
+    // Refresh only the requested nature ambience, retaining existing cue gains,
+    // the mammoth source, custom loops, rig wiring and gameplay components.
+    [MenuItem("ATLAS VR/Audio/Refresh campus wind and birds")]
+    public static void RefreshCampusAmbience()
+    {
+        var scene = SceneManager.GetActiveScene();
+        if (Application.isPlaying || scene.path != ScenePath)
+            throw new InvalidOperationException("Open the main Quad scene outside Play Mode.");
+        var root = scene.GetRootGameObjects().FirstOrDefault(g => g.name == "Quad Soundscape");
+        var manager = root ? root.GetComponent<QuadSoundscape>() : null;
+        if (!manager) throw new InvalidOperationException("The main scene needs its existing Quad Soundscape.");
+        // Check the two assets before recording any changes.
+        Clip("Orchard Wind"); Clip("Orchard Birds");
+        Undo.RecordObject(manager, "Spread campus nature ambience");
+        manager.ambience = ConfigureCampusAmbience(root.transform, manager.ambience).ToArray();
+        EditorUtility.SetDirty(manager);
+        EditorSceneManager.MarkSceneDirty(scene);
+        Debug.Log("[QuadAudio] Refreshed campus wind and birds; preserved other soundscape settings and sources.");
+    }
+
+    static List<AudioSource> ConfigureCampusAmbience(Transform root, AudioSource[] existing)
+    {
+        var loops = new List<AudioSource>();
+        if (existing != null)
+            foreach (var source in existing)
+                if (source && !(source.transform.parent == root && IsCampusNatureSource(source.name)) && !loops.Contains(source))
+                    loops.Add(source);
+
+        // Authored against the scene's walkway graph: the main north/south Quad,
+        // Whac-a-Mole, Mammoth Tag, Green Street and the long western approach.
+        // The former 25-26 m tree-centered zones left most of these routes silent.
+        Vector2[] windPositions = {
+            new Vector2(-30f, -225f), new Vector2(42f, -225f),
+            new Vector2(7f, -160f), new Vector2(-25f, -85f),
+            new Vector2(40f, -105f), new Vector2(8f, -15f),
+            new Vector2(-15f, 65f), new Vector2(95f, 85f),
+            new Vector2(5f, 207f), new Vector2(-95f, -180f),
+            new Vector2(-215f, -190f), new Vector2(-325f, -190f),
+            new Vector2(-80f, 145f)
+        };
+        Vector2[] birdPositions = {
+            new Vector2(10f, -222f), new Vector2(-20f, -85f),
+            new Vector2(15f, 15f), new Vector2(90f, 85f),
+            new Vector2(5f, 205f), new Vector2(-170f, -185f),
+            new Vector2(-320f, -190f), new Vector2(-80f, 145f)
+        };
+        // Lower individual gains compensate for smooth overlap between zones.
+        // Wind's combined gain on the walkway network stays below half the old
+        // single-zone peak (.17), instead of making broad coverage louder.
+        for (int i = 0; i < windPositions.Length; i++)
         {
-            Transform node = parent.Find(name);
-            if (!node) { var go=new GameObject(name); Undo.RegisterCreatedObjectUndo(go, "Add Quad ambience"); node=go.transform; node.SetParent(parent,false); }
-            Undo.RecordObject(node,"Place Quad ambience"); node.position=world;
-            var source=GetOrAdd<AudioSource>(node.gameObject); Undo.RecordObject(source,"Configure Quad ambience");
-            source.clip=Clip(clip); source.volume=volume; source.loop=true; source.playOnAwake=false;
-            source.spatialBlend=1f; source.dopplerLevel=0f; source.priority=160;
-            QuadSoundscape.SetFalloff(source,near,far); return source;
+            var at = windPositions[i];
+            loops.Add(Loop(root, "Tree wind " + (i + 1), new Vector3(at.x, 3.5f, at.y),
+                "Orchard Wind", .045f, 8f, 100f));
         }
+        for (int i = 0; i < birdPositions.Length; i++)
+        {
+            var at = birdPositions[i];
+            loops.Add(Loop(root, "Birds " + (i + 1), new Vector3(at.x, 4.5f, at.y),
+                "Orchard Birds", .07f, 8f, 140f));
+        }
+        return loops;
+    }
+
+    static bool IsCampusNatureSource(string name)
+    {
+        string suffix = name.StartsWith("Tree wind ", StringComparison.Ordinal) ? name.Substring(10) :
+                        name.StartsWith("Birds ", StringComparison.Ordinal) ? name.Substring(6) : null;
+        return suffix != null && int.TryParse(suffix, out int number) && number > 0;
+    }
+
+    static AudioSource Loop(Transform parent, string name, Vector3 world, string clip, float volume, float near, float far)
+    {
+        Transform node = parent.Find(name);
+        if (!node) { var go = new GameObject(name); Undo.RegisterCreatedObjectUndo(go, "Add Quad ambience"); node = go.transform; node.SetParent(parent, false); }
+        Undo.RecordObject(node, "Place Quad ambience"); node.position = world;
+        var source = GetOrAdd<AudioSource>(node.gameObject); Undo.RecordObject(source, "Configure Quad ambience");
+        source.clip = Clip(clip); source.volume = volume; source.loop = true; source.playOnAwake = false;
+        source.spatialBlend = 1f; source.dopplerLevel = 0f; source.priority = 160;
+        QuadSoundscape.SetFalloff(source, near, far);
+        EditorUtility.SetDirty(source);
+        return source;
     }
     static T GetOrAdd<T>(GameObject go) where T:Component
     { var existing = go.GetComponent<T>(); return existing ? existing : Undo.AddComponent<T>(go); }
