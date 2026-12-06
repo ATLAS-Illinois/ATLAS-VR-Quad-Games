@@ -49,10 +49,20 @@ These original registry checks established destination placement and local clear
 
 The original registry position (-3.22, 3.98, -77.57) followed the imported parent pivot rather than the visible statue. The initial waypoint endpoint added 3.5 meters along X to that position, retaining the offset from the statue. The corrected registry position and waypoint node 233 are both (-19.391598, 0.05, -68.97718), on supported ground 1.5 meters south of the visible `polySurface17` base bounds. The model, its transforms, gameplay components and interactions were not moved or edited.
 
-The sole destination edge (237) connects node 233 to node 241. The 8.05 m connection was checked for ground support at 0.4 m intervals using a 0.3 m body radius. The other 18 routes retained their graph paths.
+The sole destination edge, index 237, now connects node 233 to existing node 241 at (-27.43682, 0.05, -69.22829), replacing the old connection to node 148. The approximately 8.05-meter connector was checked for supporting ground every 0.4 meters, with a 0.3-meter body radius and capsule sweeps. Bounds, the chosen approach and clearance settings are recorded in `Diagnostics/2026-10-25-RayBanUI/alma-correction-plan.json`. `BuildWaypointPlan.cs` no longer adds Alma Mater's old 3.5-meter offset because its registry entry is already a ground approach.
 
-## Maintenance and validation
+Post-correction validation passed all 25 asset/connectivity checks and Alma's ground-connector, simulated arrival/distance, and End checks. The active navigator read the corrected registry and its running Alma route ended at the new point; `quad-map-alma-corrected.png` captures the actual Maps UI. Scene, rig prefab, NavMesh, overhead image and both asset GUID files were hash-checked unchanged. All 18 other destination graph routes match a temporary clone with the original Alma branch.
 
-When a landmark moves, update its registry position, waypoint approach, graph connections and overhead image as appropriate. Use identical destination names in both Resources assets. Rebuild the APK to deliver these changes to a headset.
+The broader live spatial test returned 56 passes and one Mammoth Tag remaining-distance monotonicity failure despite reaching arrival. The same failure and complete simulation trace reproduced with the original Alma branch in the same physics frame, so it is not introduced by this correction. Evidence is in `alma-correction-validation.txt`, `alma-correction-spatial-live-checks.txt` and `alma-baseline-comparison.txt` under the diagnostic directory above. The Console had zero errors and the five existing warnings; the user's running Play session was retained and the scene remained clean. Physical walking/arrival on Quest and a rebuilt standalone APK remain unverified for this correction.
 
-On October 25, Editor Play Mode checks exercised all 19 destinations, selection wraparound, distance, heading and the Navigate/End controls. Post-correction checks passed for Alma's approach and simulated arrival. The broader spatial retest still showed one remaining-distance increase before Mammoth Tag arrival, also reproduced with the older Alma branch. Physical walking to all endpoints was outside that test. See the [map and pathways](quad-map-pathways.md) for route behavior and validation.
+## Provenance and maintenance
+
+The scene inventory and bounds came from `Diagnostics/2026-10-25-RayBanUI/landmark-scene-scan.json`. Selection, approach direction, bounds, ground hits, and clearance results are recorded in `Diagnostics/2026-10-25-RayBanUI/landmark-plan.json`.
+
+Coordinates are stored snapshots, not live Transform references. Refresh affected entries after moving landmarks or changing the scene, and update the associated `Quad_WaypointMap` approach points, graph and overhead image. Landmark names are matched exactly between the registry and waypoint map. Rebuild and install the Quest application to include updated Resources assets in a standalone build; an already installed APK does not receive these edits automatically.
+
+## Validation
+
+Fresh Editor Play Mode on 2026-10-25 verified all 19 destinations through the live Maps bridge: selection, Navigate/End, distance and heading matching the stored target, full next/previous wrap, and on-screen labels fitting their bounds. Evidence: `Diagnostics/2026-10-25-RayBanUI/landmark-runtime-validation.txt`. No Assistant, microphone, camera or translation request was issued. Play Mode was stopped afterward.
+
+The Console contained zero errors and only pre-existing warnings (telemetry consent, duplicate EventSystems, unsupported local dimming, and the Unity Account API timeout). This was the original registry Editor integration check. The user subsequently reported that the new landmarks worked in Maps. Pathway-specific automated checks and remaining device-test limits are recorded in [Quad map and pathways](quad-map-pathways.md).

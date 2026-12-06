@@ -1,0 +1,7 @@
+Result: Succeeded
+Errors: 0
+Warnings: 14
+Bytes: 1424324937
+Duration: 00:09:14.9981289
+Scene: Assets/Scenes/QuadProjectAlexanderLau.unity
+Device validation: not performed

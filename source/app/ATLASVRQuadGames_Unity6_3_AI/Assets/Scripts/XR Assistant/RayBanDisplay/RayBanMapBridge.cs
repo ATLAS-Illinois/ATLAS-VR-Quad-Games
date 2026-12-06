@@ -136,7 +136,10 @@ public sealed class RayBanMapBridge : MonoBehaviour
                 if (action == "maps.start") arrivalNotified = false;
                 ResolvePlayerRoot();
                 if (navigator.SelectDestination(selectedIndex))
+                {
                     router.Build(mapData, navigator.gameObject.scene.path, PlayerPosition, playerRoot, SelectedName);
+                    if (router.HasRoute) QuadAudio.Play("navigation_start", PlayerPosition);
+                }
                 break;
             case "maps.end": StopGuidance(); break;
         }
@@ -148,6 +151,7 @@ public sealed class RayBanMapBridge : MonoBehaviour
         if (IsNavigating && Arrived && !arrivalNotified)
         {
             arrivalNotified = true;
+            QuadAudio.Play("arrival", PlayerPosition);
             RayBanLocalNotifications.Publish(QuadNotificationKind.RouteArrived, "Destination reached", "Arrived at " + DestinationName + " in the virtual Quad.");
         }
     }

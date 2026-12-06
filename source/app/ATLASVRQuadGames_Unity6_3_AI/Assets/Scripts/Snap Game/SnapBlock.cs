@@ -251,6 +251,7 @@ public class SnapBlock : MonoBehaviour
 
         // Attach and lock parameters
         joint.connectedBody = rootRb;
+        global::QuadAudio.Play("block_snap", myRb.transform.position);
         joint.breakForce = Mathf.Infinity;
         joint.breakTorque = Mathf.Infinity;
 

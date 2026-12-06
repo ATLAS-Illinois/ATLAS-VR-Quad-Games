@@ -1,0 +1,94 @@
+{
+  "Bow Draw": {
+    "seconds": 0.7,
+    "peak": 0.3436
+  },
+  "Bow Nock": {
+    "seconds": 0.16,
+    "peak": 0.3867
+  },
+  "Bow Release": {
+    "seconds": 0.48,
+    "peak": 0.5616
+  },
+  "Arrow Impact": {
+    "seconds": 0.32,
+    "peak": 0.6076
+  },
+  "Block Snap": {
+    "seconds": 0.22,
+    "peak": 0.5823
+  },
+  "Ring Impact": {
+    "seconds": 0.6,
+    "peak": 0.4445
+  },
+  "Mammoth Step": {
+    "seconds": 0.65,
+    "peak": 0.65
+  },
+  "Mammoth Call": {
+    "seconds": 1.7,
+    "peak": 0.4477
+  },
+  "Mammoth Breathing": {
+    "seconds": 12.0,
+    "peak": 0.5
+  },
+  "Paper Rustle": {
+    "seconds": 0.48,
+    "peak": 0.65
+  },
+  "Portal": {
+    "seconds": 1.0,
+    "peak": 0.4095
+  },
+  "Respawn": {
+    "seconds": 0.8,
+    "peak": 0.2432
+  },
+  "Score": {
+    "seconds": 1.04,
+    "peak": 0.351
+  },
+  "Celebration": {
+    "seconds": 1.28,
+    "peak": 0.3763
+  },
+  "Checkpoint": {
+    "seconds": 1.16,
+    "peak": 0.3736
+  },
+  "Discovery": {
+    "seconds": 1.16,
+    "peak": 0.3978
+  },
+  "Timer Start": {
+    "seconds": 1.04,
+    "peak": 0.3451
+  },
+  "Timer Fail": {
+    "seconds": 1.31,
+    "peak": 0.3042
+  },
+  "Arrival": {
+    "seconds": 1.16,
+    "peak": 0.3763
+  },
+  "Navigation Start": {
+    "seconds": 1.04,
+    "peak": 0.3424
+  },
+  "UI Select": {
+    "seconds": 0.09,
+    "peak": 0.0868
+  },
+  "UI Back": {
+    "seconds": 0.12,
+    "peak": 0.0616
+  },
+  "Mammoth Capture": {
+    "seconds": 0.65,
+    "peak": 0.2145
+  }
+}

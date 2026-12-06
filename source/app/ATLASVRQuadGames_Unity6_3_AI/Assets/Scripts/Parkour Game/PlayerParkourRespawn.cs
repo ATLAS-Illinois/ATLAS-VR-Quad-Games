@@ -25,8 +25,10 @@ public class PlayerParkourRespawn : MonoBehaviour
 	// Called when physically hitting a RespawnPoint trigger
 	public void SetRespawnPoint(Transform point, int stageNum)
 	{
+		bool changedCheckpoint = currentRespawn != point || currentStageNumber != stageNum;
 		currentRespawn = point;
 		currentStageNumber = stageNum; // Update the active ID
+		if (changedCheckpoint) global::QuadAudio.Play("checkpoint", transform.position);
 
 		if (stageNum > maxStageReached)
 		{
@@ -62,6 +64,7 @@ public class PlayerParkourRespawn : MonoBehaviour
 		transform.position = currentRespawn.position + Vector3.up * respawnHeightOffset;
 		ClearMomentum();
 		if (controller != null) controller.enabled = true;
+		global::QuadAudio.Play("respawn", transform.position);
 
 		Invoke(nameof(ResetRespawnLock), 0.1f);
 	}

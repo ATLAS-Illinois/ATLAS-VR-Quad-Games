@@ -45,6 +45,7 @@ public class SecretProgression : MonoBehaviour
         GhostifyIlliniUnionTree.DisableCollision();
 
         ch2Paper.SetActive(true);
+        global::QuadAudio.Play("discovery", ch1Paper.transform.position);
     }
 
     private void Start()
@@ -70,6 +71,7 @@ public class SecretProgression : MonoBehaviour
         GhostifyColonelWolfSchool.DisableCollision();
 
         ch3Paper.SetActive(true);
+        global::QuadAudio.Play("discovery", ch2Paper.transform.position);
 
         //// 1st scavenger hunt location has been unlocked!
         GhostifyNoyes.DisableCollision();
@@ -80,6 +82,7 @@ public class SecretProgression : MonoBehaviour
     {
         Debug.Log("1st scavenger hunt found!");
         thisChapter = 4;
+        global::QuadAudio.Play("discovery", ch3Paper.transform.position);
 
         ch3Text.AdvanceChecklist();
         noyesSensor.GetComponent<SensorColor>().FoundSensor();
@@ -91,6 +94,7 @@ public class SecretProgression : MonoBehaviour
     {
         Debug.Log("2nd scavenger hunt found!");
         thisChapter = 5;
+        global::QuadAudio.Play("discovery", ch3Paper.transform.position);
 
         ch3Text.AdvanceChecklist();
         wohlersSensor.GetComponent<SensorColor>().FoundSensor();
@@ -101,6 +105,7 @@ public class SecretProgression : MonoBehaviour
     {
         Debug.Log("3rd scavenger hunt found!");
         thisChapter = 6;
+        global::QuadAudio.Play("discovery", ch3Paper.transform.position);
 
         ch3Text.AdvanceChecklist();
         gooseSensor.GetComponent<SensorColor>().FoundSensor();
@@ -113,6 +118,7 @@ public class SecretProgression : MonoBehaviour
     {
         Debug.Log("Ready for the final step of your scavenger hunt?");
         thisChapter = 7;
+        global::QuadAudio.Play("discovery", ch3Paper.transform.position);
 
         ch3Text.AdvanceChecklist();
         insideLincolnSensor.GetComponent<SensorColor>().FoundSensor();
@@ -124,6 +130,7 @@ public class SecretProgression : MonoBehaviour
         Debug.Log("Hunt complete!");
         lincolnNoseSensor.GetComponent<SensorColor>().FoundSensor();
         thisChapter = 8;
+        global::QuadAudio.Play("celebration", ch3Paper.transform.position);
         ch3Text.AdvanceChecklist();
         GhostifyLibrary.DisableCollision();
         allLibraryComponents.SetActive(true);

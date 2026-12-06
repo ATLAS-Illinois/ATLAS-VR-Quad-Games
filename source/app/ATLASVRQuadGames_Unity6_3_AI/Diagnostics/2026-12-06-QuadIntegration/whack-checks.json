@@ -1,0 +1,244 @@
+{
+    "scope": "Editor Play Mode, simulated API/trigger contacts and scene wiring. No physical controller, headset, microphone, cloud or audibility test.",
+    "startedUtc": "2026-12-06T16:19:28.8392109Z",
+    "finishedUtc": "2026-12-06T16:20:20.0932358Z",
+    "completed": true,
+    "passed": true,
+    "assertions": [
+        {
+            "name": "Exactly one new game manager and spawner",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game settings assigned",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game waits for explicit start",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Shared event channel: nutHitChannel",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Shared event channel: nutMissedChannel",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Shared event channel: gameStartedChannel",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Shared event channel: gameOverChannel",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Arena ground placement is connected",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Arena has no missing scripts",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game systems have no missing scripts",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Existing single active OVR rig retained",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Campus soundscape retained",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Reduced cue gain: step_soft",
+            "passed": true,
+            "detail": "0.225"
+        },
+        {
+            "name": "Reduced cue gain: step_hard",
+            "passed": true,
+            "detail": "0.2"
+        },
+        {
+            "name": "Reduced cue gain: jump",
+            "passed": true,
+            "detail": "0.18"
+        },
+        {
+            "name": "Reduced cue gain: land_soft",
+            "passed": true,
+            "detail": "0.225"
+        },
+        {
+            "name": "Reduced cue gain: land_hard",
+            "passed": true,
+            "detail": "0.2"
+        },
+        {
+            "name": "Shared sound levels preserved",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "User's shadow strength retained",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game remains idle on campus entry",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Nine nuts and both hammers registered",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Both hammer head colliders wired",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Hammer grab API: Hammer_Right",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Hammer grab API: Hammer_Left",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Start rejected outside four-meter play area",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Start allowed beside board regardless of head height",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Accepted start press can suppress same-frame jump",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Jump suppression expires on next frame",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Starting initializes score and lives",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game-start event starts spawner",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Non-hammer contact does not score",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Resting hammer does not score",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Held hammer scores through nut and spawner event chain",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Repeated contact cannot score twice",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Released hammer returns to its stand parent",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Expired nut costs one life through miss event",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Bomb costs a life and clears combo",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game-over event stops spawning",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game-over state rejects extra bomb effects",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Restart resets run statistics",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Hit threshold advances to next level",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game over remembers reached level",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Restart resumes reached level with fresh stats",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Final-size board expansion succeeds",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Expanded board registers twenty nuts",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Game never changed global time scale",
+            "passed": true,
+            "detail": ""
+        },
+        {
+            "name": "Existing spatial-audio regression checks pass",
+            "passed": true,
+            "detail": "See audio-checks.json"
+        }
+    ]
+}

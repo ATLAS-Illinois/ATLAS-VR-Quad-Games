@@ -20,6 +20,7 @@ public class DetectScore : MonoBehaviour
         if (collider.gameObject.name == "AlmaPointDetector") {
             Debug.Log("Trigger works");
             Score.currentScore +=1;
+            global::QuadAudio.Play("score", transform.position);
             GetComponent<Collider>().enabled = false;
         }
     }

@@ -13,6 +13,7 @@ public class PortalTrigger : MonoBehaviour
 
 	[Tooltip("How long the object stays visible.")]
 	public float displayDuration = 2.0f;
+	private float nextPortalSoundTime;
 
 	private void OnTriggerEnter(Collider other)
 	{
@@ -31,6 +32,11 @@ public class PortalTrigger : MonoBehaviour
 				root.transform.position = destinationPoint.position;
 				root.transform.rotation = destinationPoint.rotation;
 				controller.enabled = true;
+				if (Time.unscaledTime >= nextPortalSoundTime)
+				{
+					global::QuadAudio.Play("portal", root.transform.position);
+					nextPortalSoundTime = Time.unscaledTime + 0.5f;
+				}
 			}
 
 			// 2. Visual Logic

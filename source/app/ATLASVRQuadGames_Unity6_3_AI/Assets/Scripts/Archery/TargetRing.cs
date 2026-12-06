@@ -57,6 +57,7 @@ public class TargetRing : MonoBehaviour
         else return; // Ignore if arrow enters box trigger but misses target, added tolerance distance for edge cases
 
         ScoreManager.instance.AddScore(points);
+        global::QuadAudio.Play(points == 10 ? "celebration" : "score", hitPoint);
     }
 
 }
