@@ -145,7 +145,11 @@ public sealed class QuadAudioChecks
         Check(blockAudio.All(a => a != null && a.playPickup && a.playImpact), "Block pickup and impact cues are enabled");
 
         var loops = original.ambience ?? Array.Empty<AudioSource>();
-        Check(loops.Length == 10, "Ten authored ambient loops", "count=" + loops.Length);
+        Check(loops.Length > 0 && loops.Length <= 24 && loops.Distinct().Count() == loops.Length,
+            "Ambient sources are unique and bounded", "count=" + loops.Length);
+        Check(new[] { "Orchard Wind", "Orchard Birds", "Mammoth Breathing" }.All(name =>
+            loops.Any(source => source != null && source.clip != null && source.clip.name == name)),
+            "Wind, birds, and mammoth ambience are retained");
         foreach (var source in loops)
         {
             if (!Check(source != null, "Ambient source assigned")) continue;

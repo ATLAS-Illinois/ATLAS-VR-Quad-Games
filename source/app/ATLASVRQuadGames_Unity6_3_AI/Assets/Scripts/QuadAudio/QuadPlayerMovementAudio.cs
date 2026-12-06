@@ -13,7 +13,10 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
     public PlayerClimbController climb;
 
     [Header("Gait")]
-    [Min(0.2f)] public float metresPerStep = 0.8f;
+    [Tooltip("Seconds between walking footsteps, independent of controller travel speed.")]
+    [Min(0.2f)] public float secondsPerStep = 0.55f;
+    // Retain the old serialized field for existing scenes/tools; distance no longer triggers steps.
+    [HideInInspector] public float metresPerStep = 0.8f;
     [Min(0.01f)] public float minimumWalkingSpeed = 0.12f;
     [Min(1f)] public float maximumContinuousSpeed = 12f;
     [Min(0.05f)] public float minimumAirTime = 0.15f;
@@ -39,6 +42,7 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
     private bool groundedLastFrame;
     private bool hasGrounded;
     private float stride;
+    private float nextStepTime;
     private float airborneTime;
     private float downwardSpeed;
     private float quietUntil;
@@ -54,6 +58,7 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
     private float climbQuietUntil;
 
     // Read-only inspection for automated tours and controller checks; never drives locomotion.
+    // Diagnostic distance since the last timed step, not a cadence threshold.
     public float AccumulatedStepDistance => stride;
     public bool LastFrameGrounded { get; private set; }
     public bool LastFrameHadGroundSurface { get; private set; }
@@ -85,7 +90,8 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
     {
         sampled = false;
         hasGrounded = false;
-        stride = airborneTime = downwardSpeed = 0f;
+        ResetWalkingCadence();
+        airborneTime = downwardSpeed = 0f;
         idleTime = 0f;
         jumpIntentUntil = 0f;
         previousGround = null;
@@ -180,7 +186,7 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
             }
             airborneTime += dt;
             downwardSpeed = Mathf.Max(downwardSpeed, -verticalSpeed);
-            stride = 0f;
+            ResetWalkingCadence();
             groundedLastFrame = false;
             return;
         }
@@ -198,25 +204,36 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
         if (landed)
         {
             MotionStatus = "Ground contact";
-            stride = 0f;
+            ResetWalkingCadence();
             return;
         }
         if (walked / dt < minimumWalkingSpeed)
         {
             MotionStatus = "Below walking speed";
-            // Controller updates can be less frequent than rendered frames. Keep a partial
-            // stride over a brief zero-motion frame, but discard it after a genuine stop.
+            // Controller updates can be less frequent than rendered frames. Keep the timer
+            // over a brief zero-motion frame, but restart it after a genuine stop.
             idleTime += dt;
-            if (idleTime > .4f) stride = 0f;
+            if (idleTime > .4f) ResetWalkingCadence();
             return;
         }
         idleTime = 0f;
         stride += walked;
-        MotionStatus = "Accumulating stride";
-        if (stride < Mathf.Max(0.2f, metresPerStep)) return;
-        stride %= Mathf.Max(0.2f, metresPerStep);
+        MotionStatus = "Waiting for walking cadence";
+        if (Time.time < nextStepTime) return;
+        // Schedule from the actual emission, never replay overdue steps after a stall or
+        // a start/stop transition. Faster controller movement cannot accelerate this cadence.
+        nextStepTime = Time.time + Mathf.Max(0.2f, secondsPerStep);
+        stride = 0f;
         QuadAudio.Play(hasSurface && IsSoft(hit) ? "step_soft" : "step_hard", feet, strength);
         MotionStatus = "Step emitted";
+    }
+
+    private void ResetWalkingCadence()
+    {
+        stride = 0f;
+        // Resetting motion must not shorten an existing cooldown (for example on rapid
+        // disable/enable or landing transitions).
+        nextStepTime = Mathf.Max(nextStepTime, Time.time + Mathf.Max(0.2f, secondsPerStep));
     }
 
     private void OnTriggerEnter(Collider other) { RememberLadder(other); }
@@ -248,7 +265,8 @@ public sealed class QuadPlayerMovementAudio : MonoBehaviour
         Transform ladder = activeLadder != null ? activeLadder : ladderMotionReference;
         previousPosition = position;
         previousGround = null;
-        stride = airborneTime = downwardSpeed = idleTime = 0f;
+        ResetWalkingCadence();
+        airborneTime = downwardSpeed = idleTime = 0f;
         jumpIntentUntil = 0f;
         groundedLastFrame = hasGrounded = false;
         LastFrameGrounded = LastFrameHadGroundSurface = false;
